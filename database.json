@@ -1,0 +1,52 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "username": "superadmin",
+            "password": "e34f92a20532a873cb3184398070b4b82a8fa29cf48572c203dc5f0fa6158231",
+            "role": "superadmin",
+            "protected": true
+        },
+        {
+            "id": 2,
+            "username": "dosen",
+            "password": "6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67",
+            "role": "dosen",
+            "protected": false
+        },
+        {
+            "id": 3,
+            "username": "1912",
+            "password": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+            "role": "dosen",
+            "protected": false
+        }
+    ],
+    "mata_kuliah": [
+        {
+            "kode_matkul": 504,
+            "nama_mk": "Informatika",
+            "fakultas": "Teknologi Industri",
+            "sks": "114"
+        }
+    ],
+    "mahasiswa": [
+        {
+            "id": 2,
+            "nama": "tasss",
+            "npm": "50422333",
+            "password": "2889adaad581fae88a6a1ae7f3335dde60bfeaf2963a1a3dc1c1c5aa2deaec85",
+            "no_telp": "08754733812636",
+            "role": "wakil"
+        }
+    ],
+    "dosen_data": [
+        {
+            "id": 2,
+            "nama": "test",
+            "nidn": "1912",
+            "matkul": "s",
+            "no_telp": "2"
+        }
+    ]
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Mata Kuliah</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="main-container">
+        
+        <div class="content">
+            <h1 class="title">Daftar Mata Kuliah</h1>
+
+            <div class="header-actions">
+                <a href="{{ url_for('matakuliah.tambah') }}" class="btn btn-add">
+                    Tambah Mata Kuliah
+                </a>
+            </div>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Nama Mata Kuliah</th>
+                            <th>Fakultas</th>
+                            <th>SKS</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% if data_mk %}
+                            {% for mk in data_mk %}
+                            <tr>
+                                <td>{{ mk.kode_matkul }}</td>
+                                <td>{{ mk.nama_mk }}</td>
+                                <td>{{ mk.fakultas }}</td>
+                                <td>{{ mk.sks }}</td>
+                                <td>
+                                    <a href="{{ url_for('matakuliah.edit', kode_matkul=mk.kode_matkul) }}" class="btn btn-edit">
+                                        Edit
+                                    </a>
+                                    <a href="{{ url_for('matakuliah.delete', kode_matkul=mk.kode_matkul) }}" class="btn btn-danger" onclick="return confirm('Yakin ingin menghapus data ini?')">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" style="text-align: center;">Belum ada data mata kuliah.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h2 class="sidebar-title">MENU</h2>
+            <ul>
+                <li>
+                    <a href="/matakuliah" class="active">Mata Kuliah</a>
+                </li>
+                <li>
+                    <a href="/mahasiswa">Mahasiswa</a>
+                </li>
+                <li>
+                    <a href="/dosen">Dosen</a>
+                </li>
+                <li>
+                    <a href="/logout">Logout</a>
+                </li>
+            </ul>
+        </div>
+
+    </div> </div> </body>
+</html>

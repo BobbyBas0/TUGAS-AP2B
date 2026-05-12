@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Dosen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+
+<h2>Edit Dosen</h2>
+
+<form method="POST">
+
+    <input type="text"
+           name="nama"
+           placeholder="Nama"
+           value="{{ dosen.nama }}"
+           required>
+
+    <input type="text"
+           name="nidn"
+           placeholder="NIDN"
+           value="{{ dosen.nidn }}"
+           required>
+
+    <input type="text"
+           name="matkul"
+           placeholder="Mata Kuliah"
+           value="{{ dosen.matkul }}"
+           required>
+
+    <!-- BUG FIX: Field no_telp tidak ada di form asal, menyebabkan KeyError -->
+    <input type="text"
+           name="no_telp"
+           placeholder="No Telp"
+           value="{{ dosen.no_telp if dosen.no_telp is defined else '' }}"
+           required>
+
+    <!-- BUG FIX: Field password tidak ada di form asal -->
+    <input type="password"
+           name="password"
+           placeholder="Password baru (kosongkan jika tidak diubah)">
+
+    <button type="submit">Update</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

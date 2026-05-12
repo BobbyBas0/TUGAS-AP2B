@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mahasiswa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% include 'navbar.html' %}
+
+<div class="container">
+    <div class="main-container">
+        
+        <div class="content">
+            <h1 class="title">Data Mahasiswa</h1>
+
+            {% if session['role'] == 'dosen' %}
+                <a href="/mahasiswa/tambah" class="btn">
+                    Tambah Mahasiswa
+                </a>
+            {% endif %}
+
+            <div class="card">
+                <table>
+                    <tr>
+                        <th>Nama</th>
+                        <th>NPM</th>
+                        <th>No Telp</th>
+                        <th>Jabatan</th>
+                        {% if session['role'] == 'dosen' %}
+                            <th>Aksi</th>
+                        {% endif %}
+                    </tr>
+
+                    {% for m in mahasiswa %}
+                    <tr>
+                        <td>{{ m.nama }}</td>
+                        <td>{{ m.npm }}</td>
+                        <td>{{ m.no_telp }}</td>
+                        <td>{{ m.role }}</td>
+                        {% if session['role'] == 'dosen' %}
+                        <td>
+                            <a href="/mahasiswa/edit/{{m.id}}" class="btn">Edit</a>
+                            <a href="/mahasiswa/delete/{{m.id}}" class="btn btn-danger">Delete</a>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <h2 class="sidebar-title">MENU</h2>
+            <ul>
+                <li>
+                    <a href="/matakuliah">Mata Kuliah</a>
+                </li>
+                <li>
+                    <a href="/mahasiswa" class="active">Mahasiswa</a>
+                </li>
+                <li>
+                    <a href="/dosen">Dosen</a>
+                </li>
+                <li>
+                    <a href="/logout">Logout</a>
+                </li>
+            </ul>
+        </div>
+
+    </div> </div> </body>
+</html>
